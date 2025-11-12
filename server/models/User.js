@@ -14,6 +14,11 @@ const userSchema = new mongoose.Schema({
     type: String,
     required: true,
   },
+  role: {
+    type: String,
+    enum: ['Admin', 'Waiter', 'Kitchen', 'Customer'],
+    default: 'Customer',
+  },
   otp: {
     type: String,
   },
@@ -30,7 +35,7 @@ const userSchema = new mongoose.Schema({
   },
   transactionPin: { 
     type: String, 
-    required: true 
+    required: false 
   },
   notificationsEnabled: {
     type: Boolean,
